@@ -24,7 +24,7 @@ function ServicePage(){
  const guidance=s.sections.slice(5);
  return <SiteLayout><header className="service-hero"><div className="container service-hero-grid">
   {s.images[0]?<div className="service-hero-media"><img src={s.images[0].src} alt={s.images[0].alt||s.title}/></div>:null}
-   <div className="service-hero-copy"><p className="eyebrow">Atendimento Vitalcor</p><h1>{s.title}</h1><p className="lead">{serviceHeroCopy[s.slug]||s.description}</p><div className="button-row"><ActionButton/><WhatsAppLink position="service">Falar no WhatsApp</WhatsAppLink></div></div>
+   <div className="service-hero-copy"><p className="eyebrow">Atendimento Vitalcor</p><h1>{s.title}</h1><p className="lead">{serviceHeroCopy[s.slug]||s.description}</p><div className="button-row"><ActionButton/><WhatsAppLink position="service" serviceTitle={serviceLabels[s.slug]||s.title}>Falar no WhatsApp</WhatsAppLink></div></div>
  </div></header><section className="section service-body"><div className="container service-layout">
    {renderServiceContent(s.slug)||<article className="service-copy"><section><p className="eyebrow">Sobre o serviço</p><h2>Entenda o atendimento</h2>{overview.map((text,index)=><p key={index}>{text}</p>)}</section>
   {details.length?<section><p className="eyebrow">Cuidado e precisão</p><h2>Indicações e benefícios</h2>{details.map((text,index)=><p key={index}>{text}</p>)}</section>:null}

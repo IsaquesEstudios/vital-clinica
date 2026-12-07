@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { trackWhatsAppClick } from "../src/lib/whatsapp";
+import { buildWhatsAppMessage, buildWhatsAppUrl, trackWhatsAppClick } from "../src/lib/whatsapp";
 
 for (const position of ["home", "service", "footer"]) {
   test(`queues exactly one WhatsApp event for ${position}`, () => {
@@ -27,4 +27,19 @@ test("preserves the existing GTM queue and queues clicks before GTM loads", () =
 
 test("does not require browser globals during static rendering", () => {
   expect(() => trackWhatsAppClick("home")).not.toThrow();
+});
+
+test("service pages ask about that service by name", () => {
+  expect(buildWhatsAppMessage("Ecocardiograma")).toBe("Olá, gostaria de mais informações sobre Ecocardiograma.");
+});
+
+test("broader pages use the general greeting", () => {
+  expect(buildWhatsAppMessage()).toBe("Olá, vim do site e gostaria de tirar algumas dúvidas.");
+  expect(buildWhatsAppMessage("  ")).toBe("Olá, vim do site e gostaria de tirar algumas dúvidas.");
+});
+
+test("the WhatsApp link carries the clinic number and the message intact", () => {
+  const url = new URL(buildWhatsAppUrl(buildWhatsAppMessage("Holter 24h")));
+  expect(url.origin + url.pathname).toBe("https://wa.me/5567984573508");
+  expect(url.searchParams.get("text")).toBe("Olá, gostaria de mais informações sobre Holter 24h.");
 });

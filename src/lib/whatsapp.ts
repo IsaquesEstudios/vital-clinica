@@ -1,5 +1,17 @@
 export const WHATSAPP_URL = "https://wa.me/5567984573508";
 
+export const WHATSAPP_GENERAL_MESSAGE = "Olá, vim do site e gostaria de tirar algumas dúvidas.";
+
+/** Service pages name the service; broader pages use the general greeting. */
+export function buildWhatsAppMessage(serviceTitle?: string) {
+  const title = serviceTitle?.trim();
+  return title ? `Olá, gostaria de mais informações sobre ${title}.` : WHATSAPP_GENERAL_MESSAGE;
+}
+
+export function buildWhatsAppUrl(message: string) {
+  return `${WHATSAPP_URL}?text=${encodeURIComponent(message)}`;
+}
+
 type TrackingBrowser = {
   dataLayer?: unknown[];
   location: { pathname: string };

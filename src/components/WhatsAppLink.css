@@ -2,3 +2,44 @@
 .vc-button.whatsapp-link {
   display: inline-flex;
 }
+
+/* Small square notice shown before leaving for WhatsApp; placement only, the Card owns the skin. */
+.whatsapp-dialog {
+  width: calc(var(--vc-space-8) * 6);
+  max-width: calc(100% - var(--vc-space-6));
+  margin: auto;
+  border-width: 0;
+  padding: 0;
+  overflow: visible;
+  background: transparent;
+}
+.whatsapp-dialog::backdrop {
+  background: var(--vc-color-petroleum-deep);
+  opacity: 0.6;
+}
+.whatsapp-dialog-card {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(var(--vc-space-8) * 6);
+}
+.whatsapp-dialog-content {
+  flex-grow: 1;
+}
+.whatsapp-dialog-content p {
+  margin: 0;
+}
+.whatsapp-dialog-label {
+  padding-top: var(--vc-space-4);
+  font-size: var(--vc-text-label);
+  font-weight: 600;
+}
+.whatsapp-dialog-message {
+  border-radius: var(--vc-radius-md);
+  padding: var(--vc-space-3);
+  background: var(--vc-color-off-white);
+  color: var(--vc-color-graphite);
+}
+.whatsapp-dialog-actions {
+  flex-direction: column;
+  align-items: stretch;
+}
