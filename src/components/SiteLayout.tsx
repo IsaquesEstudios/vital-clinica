@@ -2,6 +2,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { Button } from "@/design-system/vital-clinica-a4fa5f";
 import logo from "@/assets/logo-vitalcor-clean.png";
+import { WhatsAppLink } from "@/components/WhatsAppLink";
 
 const services = [
   ["Cardiologia", "cardiologia"],
@@ -48,7 +49,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       <div className="footer-about"><img className="footer-logo" src={logo} alt="Vitalcor"/><p>A Clínica Vitalcor conta com o trabalho de um competente grupo de profissionais que tem como objetivo a prevenção de doenças cardiovasculares, assim como a detecção precoce e o tratamento adequado das doenças do coração, para proporcionar uma melhor qualidade de vida aos seus pacientes.</p></div>
       <div><h2>Navegação</h2><Link to="/">Início</Link><Link to="/a-clinica">Sobre nós</Link><Link to="/contato">Contato</Link><Link to="/noticias">Notícias</Link></div>
       <div><h2>Exames</h2>{services.slice(1,6).map(([label,service])=><Link key={service} to="/$service" params={{ service }}>{label}</Link>)}</div>
-      <div className="footer-contact"><h2>Contato</h2><a href="tel:+5567984573508">(67) 98457-3508</a><a href="mailto:contato@clinicavitalcor.com.br">contato@clinicavitalcor.com.br</a><p>Rua Dr. Munir Thomé, 2170<br/>Centro — Três Lagoas, MS<br/>CEP 79603-050</p><p className="footer-social-label">Redes sociais</p><SocialLinks /><Button variant="primary" onClick={()=>window.location.href="https://wa.me/5567984573508"}>Fale pelo WhatsApp</Button></div>
+      <div className="footer-contact"><h2>Contato</h2><a href="tel:+5567984573508">(67) 98457-3508</a><a href="mailto:contato@clinicavitalcor.com.br">contato@clinicavitalcor.com.br</a><p>Rua Dr. Munir Thomé, 2170<br/>Centro — Três Lagoas, MS<br/>CEP 79603-050</p><p className="footer-social-label">Redes sociais</p><SocialLinks /><WhatsAppLink variant="primary" position="footer">Fale pelo WhatsApp</WhatsAppLink></div>
     </div><div className="container footer-bottom"><p><strong>Aviso:</strong> As informações disponíveis neste site têm finalidade exclusivamente informativa e não substituem a consulta, diagnóstico ou tratamento médico. Sempre procure o seu médico ou profissional de saúde para quaisquer dúvidas que possa ter em relação a uma condição médica.</p><div><Link to="/politica-de-privacidade">Política de Privacidade</Link><Link to="/termos-de-uso">Termos de Uso</Link></div></div></footer>
   </div>;
 }

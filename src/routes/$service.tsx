@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import content from "@/data/vital-content.json";
 import { SiteLayout, ActionButton } from "@/components/SiteLayout";
-import { Button } from "@/design-system/vital-clinica-a4fa5f";
+import { WhatsAppLink } from "@/components/WhatsAppLink";
 export const Route=createFileRoute('/$service')({
  loader:({params})=>{const service=content.services.find(s=>s.slug===params.service);if(!service)throw notFound();return service},
  head:({loaderData,params})=>{if(!loaderData)return {};const description=loaderData.description||loaderData.sections[0]?.slice(0,160);return {meta:[{title:`${loaderData.seoTitle} — Clínica Vitalcor`},{name:"description",content:description},{property:"og:title",content:loaderData.seoTitle},{property:"og:description",content:description},{property:"og:type",content:"website"},{property:"og:url",content:`https://clinicavitalcor.com.br/${params.service}/`},{name:"twitter:card",content:"summary_large_image"}],links:[{rel:"canonical",href:`https://clinicavitalcor.com.br/${params.service}/`}],scripts:[{type:"application/ld+json",children:JSON.stringify({"@context":"https://schema.org","@type":"MedicalProcedure",name:loaderData.title,description,provider:{"@type":"MedicalClinic",name:"Clínica Vitalcor",telephone:"+55 67 98457-3508",address:{"@type":"PostalAddress",addressLocality:"Três Lagoas",addressRegion:"MS",addressCountry:"BR"}}})},{type:"application/ld+json",children:JSON.stringify({"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"Início",item:"https://clinicavitalcor.com.br/"},{"@type":"ListItem",position:2,name:loaderData.title,item:`https://clinicavitalcor.com.br/${params.service}/`} ]})}]}} ,component:ServicePage});
@@ -24,7 +24,7 @@ function ServicePage(){
  const guidance=s.sections.slice(5);
  return <SiteLayout><header className="service-hero"><div className="container service-hero-grid">
   {s.images[0]?<div className="service-hero-media"><img src={s.images[0].src} alt={s.images[0].alt||s.title}/></div>:null}
-   <div className="service-hero-copy"><p className="eyebrow">Atendimento Vitalcor</p><h1>{s.title}</h1><p className="lead">{serviceHeroCopy[s.slug]||s.description}</p><div className="button-row"><ActionButton/><Button variant="secondary" onClick={()=>window.location.href="https://wa.me/5567984573508"}>Falar no WhatsApp</Button></div></div>
+   <div className="service-hero-copy"><p className="eyebrow">Atendimento Vitalcor</p><h1>{s.title}</h1><p className="lead">{serviceHeroCopy[s.slug]||s.description}</p><div className="button-row"><ActionButton/><WhatsAppLink position="service">Falar no WhatsApp</WhatsAppLink></div></div>
  </div></header><section className="section service-body"><div className="container service-layout">
    {renderServiceContent(s.slug)||<article className="service-copy"><section><p className="eyebrow">Sobre o serviço</p><h2>Entenda o atendimento</h2>{overview.map((text,index)=><p key={index}>{text}</p>)}</section>
   {details.length?<section><p className="eyebrow">Cuidado e precisão</p><h2>Indicações e benefícios</h2>{details.map((text,index)=><p key={index}>{text}</p>)}</section>:null}

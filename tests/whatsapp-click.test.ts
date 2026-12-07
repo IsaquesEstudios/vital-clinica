@@ -1,0 +1,30 @@
+import { expect, test } from "bun:test";
+import { trackWhatsAppClick } from "../src/lib/whatsapp";
+
+for (const position of ["home", "service", "footer"]) {
+  test(`queues exactly one WhatsApp event for ${position}`, () => {
+    const browser = { dataLayer: [] as unknown[], location: { pathname: "/ecocardiograma/" } };
+    trackWhatsAppClick(position, browser);
+    expect(browser.dataLayer).toEqual([{
+      event: "whatsapp_click",
+      link_url: "https://wa.me/5567984573508",
+      link_position: position,
+      page_path: "/ecocardiograma/",
+    }]);
+  });
+}
+
+test("preserves the existing GTM queue and queues clicks before GTM loads", () => {
+  const startup = { event: "gtm.js" };
+  const browser = { dataLayer: [startup] as unknown[], location: { pathname: "/" } };
+  trackWhatsAppClick("home", browser);
+  expect(browser.dataLayer).toHaveLength(2);
+  expect(browser.dataLayer[0]).toBe(startup);
+  const fresh: { dataLayer?: unknown[]; location: { pathname: string } } = { location: { pathname: "/" } };
+  trackWhatsAppClick("footer", fresh);
+  expect(fresh.dataLayer).toHaveLength(1);
+});
+
+test("does not require browser globals during static rendering", () => {
+  expect(() => trackWhatsAppClick("home")).not.toThrow();
+});
