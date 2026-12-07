@@ -1,5 +1,5 @@
 /* Preserve the vendor button layout against generic footer anchor rules. */
-.vc-button.whatsapp-link {
+.footer-grid .vc-button.whatsapp-link {
   display: inline-flex;
 }
 

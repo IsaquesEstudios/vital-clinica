@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
 import { buildWhatsAppMessage, buildWhatsAppUrl, trackWhatsAppClick } from "../src/lib/whatsapp";
 
-for (const position of ["home", "service", "footer"]) {
+for (const position of ["home", "service", "footer", "contact"]) {
   test(`queues exactly one WhatsApp event for ${position}`, () => {
     const browser = { dataLayer: [] as unknown[], location: { pathname: "/ecocardiograma/" } };
     trackWhatsAppClick(position, browser);

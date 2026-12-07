@@ -4,7 +4,7 @@ import { Button, Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/
 import { buildWhatsAppMessage, buildWhatsAppUrl, trackWhatsAppClick } from "@/lib/whatsapp";
 import "./WhatsAppLink.css";
 
-type Position = "home" | "service" | "footer";
+type Position = "home" | "service" | "footer" | "contact";
 
 // The published Button only renders <button>; reuse its unchanged skin for a native link.
 export function WhatsAppLink({
@@ -15,7 +15,7 @@ export function WhatsAppLink({
 }: {
   children: ReactNode;
   position: Position;
-  variant?: "primary" | "secondary";
+  variant?: "primary" | "secondary" | "quiet";
   serviceTitle?: string;
 }) {
   const [open, setOpen] = useState(false);
