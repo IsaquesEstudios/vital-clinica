@@ -9,8 +9,22 @@ import type { ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 
+// GTM owns GA4 configuration and history-based page views; do not add a parallel gtag config.
+const tagManagerBootstrap = `
+(function(w,d,s,l,i){
+  if(d.getElementById('vitalcor-google-tag-manager')) return;
+  w[l]=w[l]||[];
+  w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+  var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+  j.id='vitalcor-google-tag-manager';j.async=true;
+  j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+  if(f&&f.parentNode){f.parentNode.insertBefore(j,f);}else{d.head.appendChild(j);}
+})(window,document,'script','dataLayer','GTM-TSJ5GR7C');
+`;
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
+    scripts: [{ id: "vitalcor-gtm-bootstrap", children: tagManagerBootstrap }],
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
@@ -41,6 +55,15 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-TSJ5GR7C"
+            title="Google Tag Manager"
+            height="0"
+            width="0"
+            hidden
+          />
+        </noscript>
         {children}
         <Scripts />
       </body>
