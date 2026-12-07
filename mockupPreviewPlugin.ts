@@ -301,6 +301,11 @@ function PreviewDocument({ previewPath }: { previewPath: string }): ReactElement
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
       if (event.source !== parent) return;
+      if (
+        event.origin !== window.location.origin &&
+        event.origin !== "https://lovable.dev" &&
+        event.origin !== "https://www.lovable.dev"
+      ) return;
       const schemaProps = (entryRef.current as { schemaProps?: SchemaProp[] } | null)?.schemaProps ?? [];
       const props = specimenPropsFromMessage(event.data, schemaProps);
       if (!props) return;
@@ -1221,6 +1226,11 @@ export function mockupPreviewPlugin(options: MockupPreviewPluginOptions = {}): P
 
     window.addEventListener("message", (event) => {
       if (event.source !== parent) return;
+      if (
+        event.origin !== window.location.origin &&
+        event.origin !== "https://lovable.dev" &&
+        event.origin !== "https://www.lovable.dev"
+      ) return;
       const next = specimenPropsFromMessage(event.data);
       if (!next) return;
       specimenProps = next;
