@@ -38,9 +38,13 @@ export const staticPrerender = {
 };
 
 export default defineConfig(({ command, mode }) => {
+  // STATIC_SITE=1 (npm run build:static) produces plain HTML for the VPS.
+  // The prerenderer needs the Node server output, which the Cloudflare plugin
+  // replaces, so the two modes are mutually exclusive.
+  const isStaticSite = process.env["STATIC_SITE"] === "1";
   // Cloudflare Workers plugin only on build (produces the worker output);
   // the workerd runtime isn't available for the dev server.
-  const useCloudflare = command === "build";
+  const useCloudflare = command === "build" && !isStaticSite;
 
   return {
     server: {
@@ -56,10 +60,7 @@ export default defineConfig(({ command, mode }) => {
       mockupPreviewPlugin({ designSystemPolling: true }),
       tsConfigPaths({ projects: ["./tsconfig.json"] }),
       ...(useCloudflare ? [cloudflare({ viteEnvironment: { name: "ssr" } })] : []),
-      tanstackStart({
-        pages: staticPages,
-        prerender: staticPrerender,
-      }),
+      tanstackStart(isStaticSite ? { pages: staticPages, prerender: staticPrerender } : {}),
       viteReact(),
       ...(mode === "development" ? [componentTagger()] : []),
     ],
