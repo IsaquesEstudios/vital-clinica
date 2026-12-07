@@ -15,8 +15,8 @@ const professionals = [
   { name: "Josiane Maria Carlos Nunes", role: "Nutricionista", register: "CRN 3 52927", photo: "/media/equipe/josiane.webp" },
 ];
 
-const pageUrl = "https://vital-clinica-reboot.lovable.app/a-clinica";
-const pageImage = "https://vital-clinica-reboot.lovable.app/media/clinica-vitalcor.webp";
+const pageUrl = "https://clinicavitalcor.com.br/a-clinica/";
+const pageImage = "https://clinicavitalcor.com.br/media/clinica-vitalcor.webp";
 const description =
   "A Clínica Vitalcor conta com o trabalho de um competente grupo de profissionais que tem como objetivo a prevenção de doenças cardiovasculares, assim como a detecção precoce e o tratamento adequado das doenças do coração, para proporcionar uma melhor qualidade de vida aos seus pacientes.";
 
@@ -44,39 +44,39 @@ export const Route = createFileRoute("/a-clinica")({
           "@graph": [
             {
               "@type": "WebPage",
-              "@id": `${pageUrl}/#webpage`,
+              "@id": `${pageUrl}#webpage`,
               url: pageUrl,
               name: "A Clínica",
               description,
               inLanguage: "pt-BR",
-              primaryImageOfPage: { "@id": `${pageUrl}/#primaryimage` },
-              breadcrumb: { "@id": `${pageUrl}/#breadcrumb` },
+              primaryImageOfPage: { "@id": `${pageUrl}#primaryimage` },
+              breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
             },
             {
               "@type": "ImageObject",
-              "@id": `${pageUrl}/#primaryimage`,
+              "@id": `${pageUrl}#primaryimage`,
               url: pageImage,
               contentUrl: pageImage,
               caption: "Clínica Vitalcor",
             },
             {
               "@type": "BreadcrumbList",
-              "@id": `${pageUrl}/#breadcrumb`,
+              "@id": `${pageUrl}#breadcrumb`,
               itemListElement: [
                 {
                   "@type": "ListItem",
                   position: 1,
                   name: "Início",
-                  item: "https://vital-clinica-reboot.lovable.app/",
+                  item: "https://clinicavitalcor.com.br/",
                 },
                 { "@type": "ListItem", position: 2, name: "A Clínica", item: pageUrl },
               ],
             },
             {
               "@type": "MedicalClinic",
-              "@id": "https://vital-clinica-reboot.lovable.app/#organization",
+              "@id": "https://clinicavitalcor.com.br/#organization",
               name: "Clínica Vitalcor",
-              url: "https://vital-clinica-reboot.lovable.app/",
+              url: "https://clinicavitalcor.com.br/",
               telephone: "+55 67 98457-3508",
               address: {
                 "@type": "PostalAddress",
