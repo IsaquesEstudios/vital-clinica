@@ -11,11 +11,13 @@ export function WhatsAppLink({
   children,
   position,
   variant = "secondary",
+  size = "md",
   serviceTitle,
 }: {
   children: ReactNode;
   position: Position;
   variant?: "primary" | "secondary" | "quiet";
+  size?: "sm" | "md" | "lg";
   serviceTitle?: string;
 }) {
   const [open, setOpen] = useState(false);
@@ -25,7 +27,7 @@ export function WhatsAppLink({
     <>
       {/* The href keeps the link working without JavaScript; with it, the notice opens first. */}
       <a
-        className={`vc-button vc-button--${variant} vc-button--md whatsapp-link`}
+        className={`vc-button vc-button--${variant} vc-button--${size} whatsapp-link`}
         href={url}
         target="_blank"
         rel="noopener noreferrer"

@@ -17,15 +17,15 @@ const services = [
   ["Teste Cardiopulmonar (Ergoespirometria)", "teste-cardiopulmonar"],
 ] as const;
 
-export function ActionButton({ to = "/contato", children = "Agendar consulta", variant = "primary" }: { to?: string; children?: ReactNode; variant?: "primary" | "secondary" | "quiet" }) {
+export function ActionButton({ to = "/contato", children = "Agendar consulta", variant = "primary", size = "md" }: { to?: string; children?: ReactNode; variant?: "primary" | "secondary" | "quiet"; size?: "sm" | "md" | "lg" }) {
   const navigate = useNavigate();
   const { service } = useParams({ strict: false }) as { service?: string };
   // Contact actions go straight to WhatsApp through the notice; on a service page the message names it.
   if (to === "/contato") {
     const serviceTitle = services.find(([, slug]) => slug === service)?.[0];
-    return <WhatsAppLink position="contact" variant={variant} {...(serviceTitle ? { serviceTitle } : {})}>{children}</WhatsAppLink>;
+    return <WhatsAppLink position="contact" variant={variant} size={size} {...(serviceTitle ? { serviceTitle } : {})}>{children}</WhatsAppLink>;
   }
-  return <Button variant={variant} onClick={() => navigate({ to })}>{children}</Button>;
+  return <Button variant={variant} size={size} onClick={() => navigate({ to })}>{children}</Button>;
 }
 
 const socials = [
