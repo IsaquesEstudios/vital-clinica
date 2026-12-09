@@ -86,3 +86,10 @@ h3{font-size:var(--vc-space-5)}
 .home-contact-actions{flex-wrap:wrap;align-items:stretch}
 .home-contact-actions .whatsapp-link>span{display:flex;align-items:center;justify-content:center;gap:var(--vc-space-2)}
 .home-contact-icon{width:var(--vc-space-5);height:var(--vc-space-5);flex-shrink:0}
+/* Requested green skin applies only to the introductory WhatsApp action. */
+.home-contact-actions .whatsapp-link[data-whatsapp-position="home"],
+.home-contact-actions .whatsapp-link[data-whatsapp-position="home"]:hover{
+  background:var(--vc-color-success);
+  border-color:var(--vc-color-success);
+  color:var(--vc-color-white);
+}
