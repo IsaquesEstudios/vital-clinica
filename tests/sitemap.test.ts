@@ -18,7 +18,7 @@ test("sitemap lists every public page once, only on the official domain", () => 
     ...content.services.map((service) => `/${service.slug}/`),
     ...content.articles.map((article) => `/noticias/${article.slug}/`),
   ].map((path) => `${base}${path}`);
-  expect(locs).toHaveLength(80);
+  expect(locs).toHaveLength(expected.length);
   expect(new Set(locs)).toEqual(new Set(expected));
 });
 
