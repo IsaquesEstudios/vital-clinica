@@ -1,0 +1,3 @@
+# O endereço provisório do Cloudflare não deve aparecer no Google.
+https://:project.:account.workers.dev/*
+  X-Robots-Tag: noindex

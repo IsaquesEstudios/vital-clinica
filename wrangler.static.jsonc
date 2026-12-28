@@ -1,0 +1,14 @@
+{
+  // Hospedagem do site estático (npm run build:static) no Cloudflare.
+  // Separado do wrangler.jsonc, que é usado pelo build da Lovable.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "vital-clinica",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./dist/client",
+    "html_handling": "auto-trailing-slash",
+    // Igual ao servidor atual: endereço desconhecido abre a página inicial.
+    "not_found_handling": "single-page-application"
+  }
+}
