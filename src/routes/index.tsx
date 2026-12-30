@@ -1,6 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import content from "@/data/vital-content.json";
+import { noticias } from "@/data/noticias";
 import { SiteLayout, ActionButton } from "@/components/SiteLayout";
 import { WhatsAppLink } from "@/components/WhatsAppLink";
 import { Button, Card, CardContent, CardFooter, CardHeader, CardMedia, CardTitle } from "@/design-system/vital-clinica-a4fa5f";
@@ -50,7 +51,7 @@ function Home(){
   const id=window.setInterval(()=>movePartner(1),3000);
   return ()=>window.clearInterval(id);
  },[partnersPaused]);
- const recent=content.articles.slice(-3).reverse();
+ const recent=noticias.slice(-3).reverse();
  return <SiteLayout>
   <section className="home-intro">
     <img className="home-intro-background" src="/media/fundo-hero-vitalcor.webp" alt="" aria-hidden="true" />
